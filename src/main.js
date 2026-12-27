@@ -1,7 +1,7 @@
 import './style.css';
 import { kainuCompute, kainuZscore, kainuPctPred, CORE_PARAMS, ADV_PARAMS, PARAMS } from './kainu.js';
 import { dlcoCompute, dlcoZscore, dlcoPctPred, DLCO_PARAMS } from './dlco.js';
-import { t, toggleLanguage } from './i18n.js';
+import { t, toggleLanguage, getLanguage } from './i18n.js';
 
 // --- DOM refs ---
 const els = {
@@ -44,14 +44,19 @@ function switchTab(tab) {
   els.panelSpiro.classList.toggle('active', tab === 'spiro');
   els.panelDlco.classList.toggle('active', tab === 'dlco');
 
-  // Update header subtitle, footer, help, and title for active tab
-  const sub = tab === 'dlco' ? t('dlcoSubtitle') : t('subtitle');
-  document.getElementById('app-subtitle').textContent = sub;
-  document.title = tab === 'dlco'
-    ? t('dlcoTitle') + ' — Kainu et al. (2017)'
-    : t('title') + ' — Kainu et al. (2015)';
+  updateHeader();
   updateFooter();
   renderHelp();
+}
+
+// Heading, subtitle and page title follow both the tab and the language
+function updateHeader() {
+  const dlco = activeTab === 'dlco';
+  document.documentElement.lang = getLanguage();
+  document.getElementById('app-title').textContent = dlco ? t('dlcoTitle') : t('title');
+  document.getElementById('app-subtitle').textContent = dlco ? t('dlcoSubtitle') : t('subtitle');
+  document.title = `${dlco ? t('dlcoTitle') : t('title')}, Kainu ${getLanguage() === 'fi' ? 'ym.' : 'et al.'} (${dlco ? 2017 : 2015})`;
+  document.getElementById('home-link').href = `https://hengitystutkimus.fi/${getLanguage()}/tools/`;
 }
 
 function updateFooter() {
@@ -119,26 +124,26 @@ function updateTableHeaders(postBD) {
     els.resultsTheadRow.innerHTML = `
       <th scope="col">${t('thParam')}</th>
       <th scope="col">${t('thUnit')}</th>
-      <th scope="col">${t('thPreBD')}</th>
-      <th scope="col">${t('thPostBD')}</th>
-      <th scope="col">${t('thPredicted')}</th>
-      <th scope="col">${t('thLLN')}</th>
-      <th scope="col">${t('thZscore')}</th>
-      <th scope="col">${t('thPctPred')}</th>
-      <th scope="col">${t('thChange')}</th>
-      <th scope="col">${t('thChangePctPred')}</th>
-      <th scope="col">${t('thChangePctBase')}</th>
+      <th scope="col" class="num">${t('thPreBD')}</th>
+      <th scope="col" class="num">${t('thPostBD')}</th>
+      <th scope="col" class="num">${t('thPredicted')}</th>
+      <th scope="col" class="num">${t('thLLN')}</th>
+      <th scope="col" class="num">${t('thZscore')}</th>
+      <th scope="col" class="num">${t('thPctPred')}</th>
+      <th scope="col" class="num">${t('thChange')}</th>
+      <th scope="col" class="num">${t('thChangePctPred')}</th>
+      <th scope="col" class="num">${t('thChangePctBase')}</th>
       <th scope="col">${t('thStatus')}</th>`;
   } else {
     els.resultsTable.classList.remove('has-post-bd');
     els.resultsTheadRow.innerHTML = `
       <th scope="col">${t('thParam')}</th>
       <th scope="col">${t('thUnit')}</th>
-      <th scope="col">${t('thMeasured')}</th>
-      <th scope="col">${t('thPredicted')}</th>
-      <th scope="col">${t('thLLN')}</th>
-      <th scope="col">${t('thZscore')}</th>
-      <th scope="col">${t('thPctPred')}</th>
+      <th scope="col" class="num">${t('thMeasured')}</th>
+      <th scope="col" class="num">${t('thPredicted')}</th>
+      <th scope="col" class="num">${t('thLLN')}</th>
+      <th scope="col" class="num">${t('thZscore')}</th>
+      <th scope="col" class="num">${t('thPctPred')}</th>
       <th scope="col">${t('thStatus')}</th>`;
   }
 }
@@ -363,11 +368,11 @@ function updateDlcoResults() {
   els.dlcoResultsTheadRow.innerHTML = `
     <th scope="col">${t('thParam')}</th>
     <th scope="col">${t('thUnit')}</th>
-    <th scope="col">${t('thMeasured')}</th>
-    <th scope="col">${t('thPredicted')}</th>
-    <th scope="col">${t('thLLN')}</th>
-    <th scope="col">${t('thZscore')}</th>
-    <th scope="col">${t('thPctPred')}</th>
+    <th scope="col" class="num">${t('thMeasured')}</th>
+    <th scope="col" class="num">${t('thPredicted')}</th>
+    <th scope="col" class="num">${t('thLLN')}</th>
+    <th scope="col" class="num">${t('thZscore')}</th>
+    <th scope="col" class="num">${t('thPctPred')}</th>
     <th scope="col">${t('thStatus')}</th>`;
 
   const dash = '<span class="muted">—</span>';
@@ -477,8 +482,10 @@ function renderDlcoInterpretation(data) {
 // ======================== i18n ========================
 
 function updateAllText() {
-  document.getElementById('app-title').textContent = t('title');
-  document.getElementById('app-subtitle').textContent = t('subtitle');
+  updateHeader();
+  document.querySelectorAll('input[placeholder^="e"]').forEach((el) => {
+    el.placeholder = el.placeholder.replace(/^(e\.g\.|esim\.)/, t('eg'));
+  });
   els.langToggle.textContent = t('languageToggle');
 
   // Tab labels
@@ -601,11 +608,7 @@ function init() {
 
   // Language toggle
   els.langToggle.addEventListener('click', () => {
-    const lang = toggleLanguage();
-    document.documentElement.lang = lang;
-    document.title = activeTab === 'dlco'
-      ? t('dlcoTitle') + ' — Kainu et al. (2017)'
-      : t('title') + ' — Kainu et al. (2015)';
+    toggleLanguage();
     updateAllText();
   });
 

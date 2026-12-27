@@ -385,10 +385,15 @@ fieldset.field-group legend { font-size: 0.82rem; font-weight: 500; color: var(-
 /* Responsive */
 @media (max-width: 600px) {
   .app { padding: 0.5rem; }
+  .card { padding: 1rem 0.75rem; }
   .header h1 { font-size: 1.15rem; }
   .grid { grid-template-columns: 1fr 1fr; }
   .results-table { font-size: 0.78rem; }
-  .results-table th, .results-table td { padding: 0.35rem 0.3rem; }
+  .results-table th, .results-table td { padding: 0.35rem 0.2rem; }
+  .results-table th { font-size: 0.68rem; white-space: normal; vertical-align: bottom; }
+  .status { padding: 0.1rem 0.3rem; font-size: 0.66rem; white-space: normal; border-radius: 6px; line-height: 1.2; }
+  /* The unit column gives way so that the z-score and status fit */
+  .results-table th:nth-child(2), .results-table td:nth-child(2) { display: none; }
   .bd-header { grid-template-columns: 80px 1fr 1fr; }
   .bd-row { grid-template-columns: 80px 1fr 1fr; }
   .bd-param-label { font-size: 0.75rem; }
@@ -401,3 +406,6 @@ fieldset.field-group legend { font-size: 0.82rem; font-weight: 500; color: var(-
   .bd-header { grid-template-columns: 70px 1fr 1fr; }
   .bd-row { grid-template-columns: 70px 1fr 1fr; }
 }
+
+/* Link back to the research site */
+.home-link { display: inline-block; font-size: 0.85rem; color: var(--primary); margin-bottom: 4px; }

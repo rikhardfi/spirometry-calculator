@@ -1,8 +1,9 @@
 const translations = {
   en: {
     title: 'Spirometry Reference Calculator',
-    subtitle: 'Finnish reference values — Kainu et al. (2015)',
+    subtitle: 'Finnish reference values, Kainu et al. (2015)',
     languageToggle: 'FI',
+    eg: 'e.g.',
 
     sectionPatient: '1. Patient',
     labelAge: 'Age (years)',
@@ -71,7 +72,7 @@ const translations = {
     bdSignificant2022: 'Significant BD response (ERS/ATS 2022)',
     bdSignificant2005: 'Significant BD response (ATS/ERS 2005)',
     bdNotSignificant: 'No significant BD response',
-    bdNotAssessed: 'BD response not assessed — no post-BD values entered.',
+    bdNotAssessed: 'BD response not assessed: no post-BD values entered.',
     bdCriteria2022: 'FEV₁ or FVC change ≥10% of predicted value',
     bdCriteria2005: 'FEV₁ or FVC change ≥200 mL AND ≥12% from baseline',
     interpretRef: 'Interpretation: Stanojevic et al. Eur Respir J. 2022;60(1):2101499.',
@@ -85,7 +86,7 @@ const translations = {
       'Enter patient age, height, and sex.',
       'Enter pre-bronchodilator measured values. Post-BD values are optional.',
       'FEV₁/FVC is auto-calculated when both FEV₁ and FVC are entered.',
-      'Results update automatically — predicted values, LLN, z-scores, and percent predicted.',
+      'Results update automatically: predicted values, LLN, z-scores, and percent predicted.',
       'The interpretation section classifies the pattern (Stanojevic 2022) and assesses BD response.',
     ],
     helpBackground: [
@@ -101,7 +102,7 @@ const translations = {
 
     // DLCO-specific
     dlcoTitle: 'Diffusing Capacity Reference Calculator',
-    dlcoSubtitle: 'Finnish reference values — Kainu et al. (2017)',
+    dlcoSubtitle: 'Finnish reference values, Kainu et al. (2017)',
     dlcoLabelWeight: 'Weight (kg)',
     dlcoMeasuredHint: 'Enter measured values to compute z-scores and % predicted. Leave empty to see reference values only.',
     dlcoParamDLCO: 'DL\u1d04\u1d0f',
@@ -120,7 +121,7 @@ const translations = {
     dlcoHelpSteps: [
       'Enter patient age, height, weight, and sex.',
       'Enter measured DL\u1d04\u1d0f, DL\u1d04\u1d0f/V\u1d00, and/or V\u1d00 values.',
-      'Results update automatically \u2014 predicted values, LLN, z-scores, and percent predicted.',
+      'Results update automatically: predicted values, LLN, z-scores, and percent predicted.',
       'Severity is classified per Finnish recommendation (Timonen et al. 2021): normal, mildly reduced, or clearly reduced.',
     ],
     dlcoHelpBackground: [
@@ -132,8 +133,9 @@ const translations = {
   },
   fi: {
     title: 'Spirometrian viitearvot',
-    subtitle: 'Suomalaiset viitearvot — Kainu ym. (2015)',
+    subtitle: 'Suomalaiset viitearvot, Kainu ym. (2015)',
     languageToggle: 'EN',
+    eg: 'esim.',
 
     sectionPatient: '1. Potilas',
     labelAge: 'Ikä (vuosia)',
@@ -157,7 +159,7 @@ const translations = {
     thPostBD: 'POST',
     thPredicted: 'Ennustettu',
     thLLN: 'LLN',
-    thZscore: 'Z-pistemäärä',
+    thZscore: 'Z-piste',
     thPctPred: '% Enn.',
     thChange: 'Muutos',
     thChangePctPred: 'Δ% Enn.',
@@ -202,7 +204,7 @@ const translations = {
     bdSignificant2022: 'Merkittävä BD-vaste (ERS/ATS 2022)',
     bdSignificant2005: 'Merkittävä BD-vaste (ATS/ERS 2005)',
     bdNotSignificant: 'Ei merkittävää BD-vastetta',
-    bdNotAssessed: 'BD-vastetta ei arvioitu — ei BD:n jälkeisiä arvoja.',
+    bdNotAssessed: 'BD-vastetta ei arvioitu: ei BD:n jälkeisiä arvoja.',
     bdCriteria2022: 'FEV₁:n tai FVC:n muutos ≥10 % ennustetusta arvosta',
     bdCriteria2005: 'FEV₁:n tai FVC:n muutos ≥200 ml JA ≥12 % lähtöarvosta',
     interpretRef: 'Tulkinta: Stanojevic ym. Eur Respir J. 2022;60(1):2101499.',
@@ -216,7 +218,7 @@ const translations = {
       'Syötä potilaan ikä, pituus ja sukupuoli.',
       'Syötä mitatut arvot ennen bronkodilaatiota. BD:n jälkeiset arvot ovat valinnaisia.',
       'FEV₁/FVC lasketaan automaattisesti, kun sekä FEV₁ että FVC on syötetty.',
-      'Tulokset päivittyvät automaattisesti — ennustetut arvot, LLN, z-pisteet ja prosentti ennustetusta.',
+      'Tulokset päivittyvät automaattisesti: ennustetut arvot, LLN, z-pisteet ja prosentti ennustetusta.',
       'Tulkintaosio luokittelee löydöksen (Stanojevic 2022) ja arvioi BD-vasteen.',
     ],
     helpBackground: [
@@ -232,7 +234,7 @@ const translations = {
 
     // DLCO-specific
     dlcoTitle: 'Diffuusiokapasiteetin viitearvot',
-    dlcoSubtitle: 'Suomalaiset viitearvot — Kainu ym. (2017)',
+    dlcoSubtitle: 'Suomalaiset viitearvot, Kainu ym. (2017)',
     dlcoLabelWeight: 'Paino (kg)',
     dlcoMeasuredHint: 'Syötä mitatut arvot z-pisteiden ja %-ennustettujen laskemiseksi. Jätä tyhjäksi nähdäksesi viitearvot.',
     dlcoParamDLCO: 'DL\u1d04\u1d0f',
@@ -251,7 +253,7 @@ const translations = {
     dlcoHelpSteps: [
       'Sy\u00F6t\u00E4 potilaan ik\u00E4, pituus, paino ja sukupuoli.',
       'Sy\u00F6t\u00E4 mitatut DL\u1d04\u1d0f-, DL\u1d04\u1d0f/V\u1d00- ja/tai V\u1d00-arvot.',
-      'Tulokset p\u00E4ivittyv\u00E4t automaattisesti \u2014 ennustetut arvot, LLN, z-pisteet ja prosentti ennustetusta.',
+      'Tulokset p\u00E4ivittyv\u00E4t automaattisesti: ennustetut arvot, LLN, z-pisteet ja prosentti ennustetusta.',
       'Vaikeusaste arvioidaan suomalaisen suosituksen mukaan (Timonen ym. 2021): normaali, liev\u00E4sti pienentynyt tai selv\u00E4sti pienentynyt.',
     ],
     dlcoHelpBackground: [
@@ -263,7 +265,7 @@ const translations = {
   },
 };
 
-let currentLang = 'fi';
+let currentLang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'fi';
 
 export function t(key) {
   return translations[currentLang]?.[key] ?? translations.en[key] ?? key;
