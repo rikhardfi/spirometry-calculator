@@ -192,7 +192,7 @@ function updateResults() {
     if (hasPre) {
       if (pre < lln) {
         statusHtml = `<span class="status status-below">${t('statusBelowLLN')}</span>`;
-      } else if (Math.abs(preZ) > 1.0) {
+      } else if (preZ < -1.0) {
         statusHtml = `<span class="status status-borderline">${t('statusBorderline')}</span>`;
       } else {
         statusHtml = `<span class="status status-normal">${t('statusNormal')}</span>`;
@@ -399,7 +399,7 @@ function updateDlcoResults() {
     if (hasMeas) {
       if (meas < lln) {
         statusHtml = `<span class="status status-below">${t('statusBelowLLN')}</span>`;
-      } else if (Math.abs(zScore) > 1.0) {
+      } else if (zScore < -1.0) {
         statusHtml = `<span class="status status-borderline">${t('statusBorderline')}</span>`;
       } else {
         statusHtml = `<span class="status status-normal">${t('statusNormal')}</span>`;
